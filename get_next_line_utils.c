@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/11/29 17:33:25 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/11/29 20:59:56 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char *process(int fd, char *buf)
 	}
 	if (buf[j] == '\n' || buf[0] == '\n' || buf[0] == '\0')
 	{
-		stash = stash(buf, j)
+		stash = stash(buf, j);
 		return (content);
 	}
 	else
@@ -45,9 +45,11 @@ char *stash(char *buf, int j)
 {
 	int 	i;
 	char	*stash;
-	while (j < BUFFER_SIZE)
+	while (j <= BUFFER_SIZE)
 	{
 		stash[i] = buf[j];
+		i++;
+		j++;
 	}
 		
 }
