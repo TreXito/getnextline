@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/11/28 20:20:52 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/11/29 17:33:25 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ char *process(int fd, char *buf)
 	int					j;
 	static char			*content;
 	static int			bytecount;
+	char				*stash;
 	
 	j = 0;
 	bytecount += sl(buf);
@@ -33,15 +34,21 @@ char *process(int fd, char *buf)
 	}
 	if (buf[j] == '\n' || buf[0] == '\n' || buf[0] == '\0')
 	{
-		free(buf);
+		stash = stash(buf, j)
 		return (content);
 	}
 	else
 		return (get_next_line(fd));
 }
 
-char *stash(char *buf,)
+char *stash(char *buf, int j)
 {
+	int 	i;
+	char	*stash;
+	while (j < BUFFER_SIZE)
+	{
+		stash[i] = buf[j];
+	}
 		
 }
 
