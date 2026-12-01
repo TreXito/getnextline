@@ -6,13 +6,14 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/11/29 20:59:56 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/01 19:14:41 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
 int sl(char *buf);
+char *stash(char *buf, int j);
 
 
 char *process(int fd, char *buf)
@@ -21,7 +22,7 @@ char *process(int fd, char *buf)
 	int					j;
 	static char			*content;
 	static int			bytecount;
-	char				*stash;
+	char				*leftover;
 	
 	j = 0;
 	bytecount += sl(buf);
@@ -34,7 +35,7 @@ char *process(int fd, char *buf)
 	}
 	if (buf[j] == '\n' || buf[0] == '\n' || buf[0] == '\0')
 	{
-		stash = stash(buf, j);
+		leftover = stash(buf, j);
 		return (content);
 	}
 	else
