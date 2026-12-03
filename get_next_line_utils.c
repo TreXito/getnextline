@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/01 19:14:41 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/03 22:26:52 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,17 @@ char *stash(char *buf, int j)
 {
 	int 	i;
 	char	*stash;
+
+	i = 0;
+	stash = malloc(sl(buf) - j + 1);
 	while (j <= BUFFER_SIZE)
 	{
 		stash[i] = buf[j];
 		i++;
 		j++;
 	}
-		
+	stash[i + 1] = '\n';
+	return (stash);
 }
 
 int sl(char *buf)
@@ -64,3 +68,5 @@ int sl(char *buf)
 		len++;
 	return (len);
 }
+
+int clear_stash()
