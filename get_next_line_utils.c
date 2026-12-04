@@ -6,67 +6,61 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/03 22:26:52 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:33:12 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int sl(char *buf);
-char *stash(char *buf, int j);
-
-
-char *process(int fd, char *buf)
-{
-	static int			i;
-	int					j;
-	static char			*content;
-	static int			bytecount;
-	char				*leftover;
-	
-	j = 0;
-	bytecount += sl(buf);
-	content = malloc(bytecount);
-	while (buf[j] != '\n' && buf[j] != '\0')
-	{
-		content[i] = buf[j];
-		i++;
-		j++;
-	}
-	if (buf[j] == '\n' || buf[0] == '\n' || buf[0] == '\0')
-	{
-		leftover = stash(buf, j);
-		return (content);
-	}
-	else
-		return (get_next_line(fd));
-}
-
-char *stash(char *buf, int j)
-{
-	int 	i;
-	char	*stash;
-
-	i = 0;
-	stash = malloc(sl(buf) - j + 1);
-	while (j <= BUFFER_SIZE)
-	{
-		stash[i] = buf[j];
-		i++;
-		j++;
-	}
-	stash[i + 1] = '\n';
-	return (stash);
-}
-
-int sl(char *buf)
+int strlen(char *c)
 {
 	int	len;
 	
 	len = 0;
-	while (buf[len])
+	while (c[len])
 		len++;
 	return (len);
 }
 
-int clear_stash()
+char	*strjoin(const char *s1, const char *s2)
+{
+	size_t		i;
+	size_t		j;
+	char		*concs;
+
+	i = 0;
+	j = 0;
+	concs = malloc(strlen(s1) + strlen(s2) + 1);
+	if (concs == NULL)
+		return (NULL);
+	while (i < strlen(s1))
+	{
+		concs[i] = s1[i];
+		i++;
+	}
+	while (j < strlen(s2))
+	{
+		concs[i + j] = s2[j];
+		j++;
+	}
+	concs[i + j] = '\0';
+	return (concs);
+}
+
+char	*strchr(const char *s, int c)
+{
+	int		i;
+	char	itc;
+
+	itc = (unsigned char)c;
+	i = 0;
+	while (!(s[i] == '\0'))
+	{
+		if (s[i] == itc)
+			return ((char *)s + i);
+		i++;
+	}
+	if (itc == '\0')
+		return ((char *)s + i);
+	return (NULL);
+}
