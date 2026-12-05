@@ -6,13 +6,15 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 18:02:30 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/04 20:53:39 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:31:06 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
+char	*prep_stash(int fd, char *stash);
+char *extract_line(char *stash, char *line);
+char *cut_stash(char *stash, char *line);
 
 char *get_next_line(int fd)
 {
@@ -21,15 +23,15 @@ char *get_next_line(int fd)
 
     if (fd < 0 || BUFFER_SIZE <= 0)
         return (NULL);
-    stash = fill_stash(fd, stash);   // reads + appends until '\n'
+    stash = prep_stash(fd, stash);   // reads + appends until '\n'
     if (!stash)
         return (NULL);
-    line = extract_line(stash);      // copy up to and including '\n'
-    stash = trim_stash(stash);       // shift remainder forward; free + NULL if empty
+    line = extract_line(stash, line);      // copy up to and including '\n'
+    stash = cut_stash(stash, line);       // shift remainder forward; free + NULL if empty
     return (line);
 }
 
-char	*prep_stash(char *stash, int fd)
+char	*prep_stash(int fd, char *stash)
 {
     char    *buf;
     ssize_t ret;
@@ -54,10 +56,37 @@ char	*prep_stash(char *stash, int fd)
 
 char *extract_line(char *stash, char *line)
 {
-	while 
+	int	i;
+
+	i = 0;
+	while (stash[i] != '\n')
+		line[i] = stash[i];
+	line[i++] = '\n';
+	return (line);
 }
 
-/*int main (void)
+char *cut_stash(char *stash, char *line)
+{
+	int i;
+	int	j;
+
+	j = 0;
+	i = 0;
+	if (!stash[i])
+	{
+		free (stash);
+		return (NULL);
+	} 
+	while (line[i])
+		i++;
+	while (i >= j)
+	{
+		stash[j] = stash[j + i];
+		j++; 
+	}
+	return (stash);
+}
+int main (void)
 {
 	int fd = open("test.txt",O_RDONLY);
 	int i = 0;
@@ -68,4 +97,3 @@ char *extract_line(char *stash, char *line)
 		i++;
 	}
 }
-*/
