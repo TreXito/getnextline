@@ -6,15 +6,15 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/05 16:22:35 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:51:20 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-int ft_strlen(char *c)
+size_t ft_strlen(char *c)
 {
-	int	len;
+	size_t	len;
 	
 	len = 0;
 	while (c[len])
@@ -52,9 +52,11 @@ char	*ft_strchr(char *s, int c)
 	int		i;
 	char	itc;
 
+	if (s == NULL)
+		return (NULL);
 	itc = (unsigned char)c;
 	i = 0;
-	while (!(s[i] == '\0'))
+	while (s[i])
 	{
 		if (s[i] == itc)
 			return ((char *)s + i);
