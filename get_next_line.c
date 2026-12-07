@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 18:02:30 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/06 19:43:51 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:12:29 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,6 @@ char *get_next_line(int fd)
     static char	*stash;
     char		*line;
 	
-	line = NULL;
     if (fd < 0 || BUFFER_SIZE <= 0)
         return (NULL);
     stash = prep_stash(fd, stash);   // reads + appends until '\n'
@@ -61,7 +60,10 @@ char *extract_line(char *stash, char *line)
 
 	i = 0;
 	while (stash[i] != '\n')
-		line[i] = stash[i];
+	{
+		line[i] = stash[i]; //segfault
+		i++;
+	}
 	line[i++] = '\n';
 	return (line);
 }

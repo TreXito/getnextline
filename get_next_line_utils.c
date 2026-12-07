@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 12:33:10 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/06 20:51:20 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:32:17 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ size_t ft_strlen(char *c)
 	size_t	len;
 	
 	len = 0;
+	if (c == NULL)
+		return (len);
 	while (c[len])
 		len++;
 	return (len);
