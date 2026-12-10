@@ -6,14 +6,14 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 18:02:30 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/07 20:12:29 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:40:11 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
 char	*prep_stash(int fd, char *stash);
-char *extract_line(char *stash, char *line);
+char *extract_line(char *stash);
 char *cut_stash(char *stash, char *line);
 
 char *get_next_line(int fd)
@@ -26,7 +26,7 @@ char *get_next_line(int fd)
     stash = prep_stash(fd, stash);   // reads + appends until '\n'
     if (!stash)
         return (NULL);
-    line = extract_line(stash, line);      // copy up to and including '\n'
+    line = extract_line(stash);      // copy up to and including '\n'
     stash = cut_stash(stash, line);       // shift remainder forward; free + NULL if empty
     return (line);
 }
@@ -54,17 +54,23 @@ char	*prep_stash(int fd, char *stash)
     return (stash);
 }
 
-char *extract_line(char *stash, char *line)
+char *extract_line(char *stash)
 {
 	int	i;
+	char *line;
 
 	i = 0;
-	while (stash[i] != '\n')
+	while (stash[i] != '\n' && stash[i])
+		i++;
+	line = malloc(i + 2);
+	i = 0;
+	while (stash[i] != '\n' && stash[i])
 	{
-		line[i] = stash[i]; //segfault
+		line[i] = stash[i];
 		i++;
 	}
 	line[i++] = '\n';
+	line[i++] = '\0';
 	return (line);
 }
 
@@ -94,9 +100,10 @@ int main (void)
 	int fd = open("test.txt",O_RDONLY);
 	int i = 0;
 
-	while (i != 2)
+	while (i != 3)
 	{
 		printf("%s", get_next_line(fd));
 		i++;
 	}
+	close(fd);
 }

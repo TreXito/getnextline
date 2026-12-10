@@ -6,7 +6,7 @@
 /*   By: ppodobri <ppodobri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 19:52:28 by ppodobri          #+#    #+#             */
-/*   Updated: 2026/12/06 17:58:10 by ppodobri         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:25:15 by ppodobri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 
 char *get_next_line(int fd);
 char	*prep_stash(int fd, char *stash);
-char *extract_line(char *stash, char *line);
+char *extract_line(char *stash);
 char *cut_stash(char *stash, char *line);
 
 size_t		ft_strlen(char *c);
